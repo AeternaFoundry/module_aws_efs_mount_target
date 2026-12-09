@@ -8,5 +8,13 @@ resource "aws_efs_mount_target" "efs_mount_targets" {
   ipv6_address    = each.value.ipv6_address
   region          = each.value.region
   security_groups = each.value.security_groups
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
